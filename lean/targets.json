@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c72bf1237594f9ca5894b78eeeb2101bc02f4c462cc51252fe1e9e69c2dcd2c1",
-      "source": {
-        "revision": "fb2a83c29bf8f058c4ba5584bd8abba529014eed",
-        "path": "README.md",
-        "sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7",
-        "authors": [
-          "C. M. Hong"
-        ],
-        "locator": "Section 1, Theorem 1 and its proof, p. 1",
-        "prior_credit": "C. M. Hong presents the classical cardinal identities and the diagonal argument in Theorem 1 and its proof. The accompanying Lean archive also treats these results."
-      },
       "reading": {
         "en": {
           "statement": "For every countably infinite set $A$ and every integer $n\\ge 1$, $|A^n|=\\aleph_0$ and $|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0$. In particular this holds for $A=\\mathbb Q$. For any list $(s_i)_{i\\in\\mathbb N}$ of rational sequences, set $t_i=2$ if $s_i(i)=1$ and $t_i=1$ otherwise. Then $t_i\\in\\{1,2\\}$ and $t_i\\ne s_i(i)$ for every $i$.",
@@ -35,7 +23,43 @@
           "title": "可数无限字母表上的定长词与无限序列",
           "value": "两个基数揭示了从有限多个位置过渡到无限多个位置的变化。对角线规则能为任何给定的有理数序列列表构造一个遗漏的序列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length zero would give a singleton and is excluded. A diagonal entry equal to one calls for two. Every other entry calls for one.",
+        "correspondence": {
+          "conclusion": "The finite cardinal is aleph zero. The infinite cardinal is the continuum and strictly larger. Every diagonal entry belongs to the two stated values and differs from the corresponding row entry.",
+          "correspondence": "The universal alphabet covers the rationals. The second conjunct checks the actual rule from the proof coordinate by coordinate, which also implies that the resulting function differs from each row.",
+          "definitions": "Cardinal.mk counts all functions of the displayed type. Cardinal.continuum is two to the power of aleph zero. The local function t uses the entry in row i and column i.",
+          "hypotheses": "Countability and infinitude constrain the alphabet. The lower bound on n applies only to finite words. The rational list is arbitrary.",
+          "reviewer": "site-review-RdI3aKDxZUxwoGoUVkjUQcvlroOIWc_IWMC7qoXreL4",
+          "scope": "Section 1, Theorem 1 and its proof, p. 1",
+          "source_statement": "For every countably infinite set $A$ and every integer $n\\ge 1$, $|A^n|=\\aleph_0$ and $|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0$. In particular this holds for $A=\\mathbb Q$. For any list $(s_i)_{i\\in\\mathbb N}$ of rational sequences, set $t_i=2$ if $s_i(i)=1$ and $t_i=1$ otherwise. Then $t_i\\in\\{1,2\\}$ and $t_i\\ne s_i(i)$ for every $i$."
+        },
+        "dependencies": "Uses ordinary cardinal arithmetic and the rational type in Mathlib. The historical interpretation of Russell is outside the proposition.",
+        "domains": "The alphabet is a small type. Words are maps on Fin n. Rows of the list and the diagonal are rational-valued maps on the naturals.",
+        "evidence": {
+          "audit_sha256": "4bc2618fb028673b5b7e0070a6453ebc2634f2b137cf0d09d6797f64c0174a21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "793a183514a311180204e081983c430f9ad9c223de414dca1cc1051b5a5f9c63"
+        },
+        "nonvacuity": "The rational numbers supply a countably infinite alphabet. A list of constant one rows is allowed.",
+        "preparer": "site-publication-fb2a83c29bf8f058c4ba5584bd8abba529014eed",
+        "reviewer": "site-review-RdI3aKDxZUxwoGoUVkjUQcvlroOIWc_IWMC7qoXreL4",
+        "source_sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7",
+        "target_digest": "c72bf1237594f9ca5894b78eeeb2101bc02f4c462cc51252fe1e9e69c2dcd2c1"
+      },
+      "source": {
+        "authors": [
+          "C. M. Hong"
+        ],
+        "locator": "Section 1, Theorem 1 and its proof, p. 1",
+        "path": "README.md",
+        "prior_credit": "C. M. Hong presents the classical cardinal identities and the diagonal argument in Theorem 1 and its proof. The accompanying Lean archive also treats these results.",
+        "revision": "fb2a83c29bf8f058c4ba5584bd8abba529014eed",
+        "sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7"
+      },
+      "state": "ready",
+      "target_digest": "c72bf1237594f9ca5894b78eeeb2101bc02f4c462cc51252fe1e9e69c2dcd2c1"
     }
   }
 }
