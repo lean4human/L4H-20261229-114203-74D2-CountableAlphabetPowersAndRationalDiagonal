@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a countably infinite alphabet",
+      "id": "alphabet",
+      "lean_fragment": "∀ A : Type, Countable A → Infinite A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|A^n|=\\aleph_0",
+      "id": "finite",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → Cardinal.mk (Fin n → A) = Cardinal.aleph0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0",
+      "id": "infinite",
+      "lean_fragment": "Cardinal.mk (ℕ → A) = Cardinal.continuum ∧ Cardinal.aleph0 < Cardinal.mk (ℕ → A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any proposed list of rational sequences",
+      "id": "list",
+      "lean_fragment": "∀ L : ℕ → ℕ → ℚ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $t_i=2$ if $s_i(i)=1$ and $t_i=1$ otherwise.",
+      "id": "diagonal",
+      "lean_fragment": "let t : ℕ → ℚ := fun i => if L i i = 1 then 2 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $t$ differs from row $i$ at coordinate $i$ for every $i$.",
+      "id": "miss",
+      "lean_fragment": "(∀ i, t i = 1 ∨ t i = 2) ∧ (∀ i, t i ≠ L i i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fb2a83c29bf8f058c4ba5584bd8abba529014eed",
+  "reading": {
+    "en": {
+      "contribution": "The two cardinalities locate the change at infinitely many positions. The diagonal rule gives a concrete sequence omitted by any proposed list of rational sequences.",
+      "credit": "C. M. Hong presents the classical cardinal identities and the diagonal argument in Theorem 1 and its proof. The accompanying Lean archive also treats these results.",
+      "motivation": "Does the number of words stay countable when every position in an infinite sequence can vary independently?",
+      "statement": "For every countably infinite set $A$ and every integer $n\\ge 1$, $|A^n|=\\aleph_0$ and $|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0$. In particular this holds for $A=\\mathbb Q$. For any list $(s_i)_{i\\in\\mathbb N}$ of rational sequences, set $t_i=2$ if $s_i(i)=1$ and $t_i=1$ otherwise. Then $t_i\\in\\{1,2\\}$ and $t_i\\ne s_i(i)$ for every $i$.",
+      "title": "Finite words and infinite sequences over a countably infinite alphabet"
+    },
+    "zh": {
+      "contribution": "两个基数揭示了从有限多个位置过渡到无限多个位置的变化。对角线规则能为任何给定的有理数序列列表构造一个遗漏的序列。",
+      "credit": "C. M. Hong 在定理 1 及其证明中给出了经典基数等式和对角线论证，随文 Lean 附件也讨论了这些结果。",
+      "motivation": "当无限序列的每个位置都可以独立取值时，所有这样的序列还可数吗？",
+      "statement": "对任意可数无限集 $A$ 和正整数 $n$，有 $|A^n|=\\aleph_0$ 及 $|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0$。特别地，这对 $A=\\mathbb Q$ 成立。任取有理数序列组成的列表 $(s_i)_{i\\in\\mathbb N}$，若 $s_i(i)=1$ 则令 $t_i=2$，否则令 $t_i=1$。对每个 $i$ 都有 $t_i\\in\\{1,2\\}$ 且 $t_i\\ne s_i(i)$。",
+      "title": "可数无限字母表上的定长词与无限序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-114203-74D2-CountableAlphabetPowersAndRationalDiagonal",
+  "review_scope": {
+    "boundary_cases": "Length zero would give a singleton and is excluded. A diagonal entry equal to one calls for two. Every other entry calls for one.",
+    "correspondence": {
+      "conclusion": "The finite cardinal is aleph zero. The infinite cardinal is the continuum and strictly larger. Every diagonal entry belongs to the two stated values and differs from the corresponding row entry.",
+      "correspondence": "The universal alphabet covers the rationals. The second conjunct checks the actual rule from the proof coordinate by coordinate, which also implies that the resulting function differs from each row.",
+      "definitions": "Cardinal.mk counts all functions of the displayed type. Cardinal.continuum is two to the power of aleph zero. The local function t uses the entry in row i and column i.",
+      "hypotheses": "Countability and infinitude constrain the alphabet. The lower bound on n applies only to finite words. The rational list is arbitrary.",
+      "reviewer": "site-review-RdI3aKDxZUxwoGoUVkjUQcvlroOIWc_IWMC7qoXreL4",
+      "scope": "Section 1, Theorem 1 and its proof, p. 1",
+      "source_statement": "For every countably infinite set $A$ and every integer $n\\ge 1$, $|A^n|=\\aleph_0$ and $|A^{\\mathbb N}|=2^{\\aleph_0}>\\aleph_0$. In particular this holds for $A=\\mathbb Q$. For any list $(s_i)_{i\\in\\mathbb N}$ of rational sequences, set $t_i=2$ if $s_i(i)=1$ and $t_i=1$ otherwise. Then $t_i\\in\\{1,2\\}$ and $t_i\\ne s_i(i)$ for every $i$."
+    },
+    "dependencies": "Uses ordinary cardinal arithmetic and the rational type in Mathlib. The historical interpretation of Russell is outside the proposition.",
+    "domains": "The alphabet is a small type. Words are maps on Fin n. Rows of the list and the diagonal are rational-valued maps on the naturals.",
+    "nonvacuity": "The rational numbers supply a countably infinite alphabet. A list of constant one rows is allowed.",
+    "preparer": "site-publication-fb2a83c29bf8f058c4ba5584bd8abba529014eed",
+    "reviewer": "site-review-RdI3aKDxZUxwoGoUVkjUQcvlroOIWc_IWMC7qoXreL4",
+    "source_sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7",
+    "target_digest": "c72bf1237594f9ca5894b78eeeb2101bc02f4c462cc51252fe1e9e69c2dcd2c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "C. M. Hong"
+    ],
+    "locator": "Section 1, Theorem 1 and its proof, p. 1",
+    "path": "README.md",
+    "prior_credit": "C. M. Hong presents the classical cardinal identities and the diagonal argument in Theorem 1 and its proof. The accompanying Lean archive also treats these results.",
+    "revision": "fb2a83c29bf8f058c4ba5584bd8abba529014eed",
+    "sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7"
+  },
+  "source_digest": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7",
+  "sources": {
+    "README.md": {
+      "sha256": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(∀ A : Type, Countable A → Infinite A → (∀ n : ℕ, 1 ≤ n → Cardinal.mk (Fin n → A) = Cardinal.aleph0) ∧ Cardinal.mk (ℕ → A) = Cardinal.continuum ∧ Cardinal.aleph0 < Cardinal.mk (ℕ → A)) ∧ (∀ L : ℕ → ℕ → ℚ, let t : ℕ → ℚ := fun i => if L i i = 1 then 2 else 1; (∀ i, t i = 1 ∨ t i = 2) ∧ (∀ i, t i ≠ L i i))\n)\n",
+    "state": "preparing",
+    "target_digest": "c72bf1237594f9ca5894b78eeeb2101bc02f4c462cc51252fe1e9e69c2dcd2c1"
+  },
+  "target_id": "proposition"
+}
