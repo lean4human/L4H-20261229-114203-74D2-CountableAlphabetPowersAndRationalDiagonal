@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite alphabets such as a singleton are outside the guarded claim and have different powers.",
+      "clause": "alphabet",
+      "conclusion": "The same alphabet is used in the finite word count and the unrestricted infinite product.",
+      "definitions": "The predicates Countable A and Infinite A together identify the alphabet as countably infinite.",
+      "dependencies": "The conversion from the two type properties to the cardinal identity is mk_eq_aleph0.",
+      "hypotheses": "Both countability and infinitude are required to fix the alphabet cardinality at aleph zero.",
+      "nonvacuity": "The natural numbers and the rationals each supply an instance of the alphabet assumptions.",
+      "quantifiers": "For all small types A, the finite and infinite power results follow under the two stated conditions.",
+      "scope_and_credit": "Hong states the alphabet scope in Theorem 1 on page 1. The identity uses classical cardinal arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the word space is equivalent to A. The empty word has cardinality one and is excluded here.",
+      "clause": "finite",
+      "conclusion": "The conclusion gives equality with aleph zero for each permitted length.",
+      "definitions": "Fin n to A is the entire set of n-coordinate words with values in A.",
+      "dependencies": "The local archive uses mk_arrow and power_nat_eq after rewriting the alphabet cardinality.",
+      "hypotheses": "Positive length and an infinite countable alphabet are precisely the conditions used in the power identity.",
+      "nonvacuity": "A one-letter word exists and varying its sole letter gives a countably infinite family.",
+      "quantifiers": "Every natural number n at least one is covered for every alphabet satisfying the outer conditions.",
+      "scope_and_credit": "The finite claim is the first displayed identity of Hong's Theorem 1 on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even two chosen distinct letters already give a subspace of continuum size, so allowing all letters preserves the lower bound.",
+      "clause": "infinite",
+      "conclusion": "The two conjuncts assert the exact continuum cardinality and the strict inequality over aleph zero.",
+      "definitions": "The function space from Nat to A includes all simultaneous choices of coordinates. Continuum is two to the aleph zero.",
+      "dependencies": "The archive proves omega_power via aleph0_power_aleph0. Strictness follows from aleph0_lt_continuum.",
+      "hypotheses": "Countability and infinitude together make the alphabet cardinal equal to aleph zero.",
+      "nonvacuity": "Taking A to be Nat gives an unrestricted infinite space with the stated continuum size.",
+      "quantifiers": "The infinite product clause applies to each allowed A and includes the rational alphabet as an instance.",
+      "scope_and_credit": "The infinite product is Hong's second identity on page 1. The cardinal arithmetic is classical.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-one list and all-zero list are valid inputs and exercise the two branches of the construction.",
+      "clause": "list",
+      "conclusion": "Each possible list is given its own prescribed rational sequence in the following clause.",
+      "definitions": "The outer index selects a listed sequence and the inner index selects one coordinate within that sequence.",
+      "dependencies": "This clause uses only the function type with two Nat indices and the rational value type.",
+      "hypotheses": "The list can repeat entries and has no independent surjectivity or distinctness requirement.",
+      "nonvacuity": "A constant list witnesses that the universal input domain is inhabited.",
+      "quantifiers": "The diagonal clause quantifies over every function from Nat to rational sequences.",
+      "scope_and_credit": "The list is the proposed enumeration in the last paragraph of the proof on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When L i i is one the result is two. For any other value, including two, it is one.",
+      "clause": "diagonal",
+      "conclusion": "The definition gives the paper's rule at each position, choosing two when the original entry is one.",
+      "definitions": "The conditional reads the diagonal entry L i i and chooses one of the rational numbers two and one.",
+      "dependencies": "The calculation requires only rational equality and the difference between the numerals one and two.",
+      "hypotheses": "Rational equality is decidable and both selected entries lie in the alphabet of the diagonal result.",
+      "nonvacuity": "The constant-one list produces the constant-two sequence and realizes the first branch at every index.",
+      "quantifiers": "For each fixed list the definition assigns a value at every natural-number coordinate.",
+      "scope_and_credit": "Hong gives this exact conditional in the last paragraph of the proof of Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a diagonal entry of one the inequality is two versus one. For all other entries it is one versus that entry.",
+      "clause": "miss",
+      "conclusion": "A different entry at i implies that the entire constructed sequence differs from the i-th listed sequence.",
+      "definitions": "The first conjunct specifies the two allowed values and the second compares t i with the diagonal entry.",
+      "dependencies": "Both inequalities are direct case splits. The embedded file also establishes diagonal_misses.",
+      "hypotheses": "The comparison uses the preceding conditional and the fact that one and two are distinct rationals.",
+      "nonvacuity": "At index zero the argument gives the same witness as at any later index.",
+      "quantifiers": "Both assertions range over every natural-number index for each original list.",
+      "scope_and_credit": "The last lines of the proof on page 1 explicitly state the coordinate disagreement and positive entries.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "793a183514a311180204e081983c430f9ad9c223de414dca1cc1051b5a5f9c63",
+  "repository": "lean4human/L4H-20261229-114203-74D2-CountableAlphabetPowersAndRationalDiagonal",
+  "reviewer_operation": "site-review-RdI3aKDxZUxwoGoUVkjUQcvlroOIWc_IWMC7qoXreL4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Theorem 1 and its proof cover the two alphabet power formulas and the explicit diagonal rule. The restrictive alphabet premises apply to the first conjunct. The rational-list clause is independent and is quantified over every input list.",
+  "source_digest": "ee2555049f4938a6841a7e36d68741ebdb1ec5d165c306d79cde2f2a0fc651a7",
+  "target_id": "proposition"
+}
